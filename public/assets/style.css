@@ -1082,7 +1082,6 @@ button{ font:inherit; color:inherit; }
 }
 .rodape p{ margin:0 0 8px; }
 .rodape a{ color:var(--texto-suave); }
-.rodape__aviso{ opacity:.75; max-width:460px; margin-inline:auto; }
 
 /* ---------- desktop ---------- */
 @media (min-width:720px){
