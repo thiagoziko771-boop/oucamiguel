@@ -10,8 +10,8 @@ const CONFIG = {
      tipo: "youtube" | "vimeo" | "wistia" | "mp4" | "vazio"
      ---------------------------------------------------------- */
   video: {
-    tipo: 'mp4',
-    id: 'videos/vsl-leve.mp4',   // youtube/vimeo/wistia: o id. mp4: o caminho do arquivo
+    tipo: 'streamable',
+    id: 'k19l6h',   // youtube/vimeo/wistia: o id. mp4: o caminho do arquivo
   },
 
   /* Áudio da mensagem, no meio do quiz.
@@ -46,9 +46,6 @@ const CONFIG = {
     { em: 293, titulo: 'Quem já rezou' },
     { em: 330, titulo: 'Como começar hoje' },
   ],
-
-  /* Link do checkout (Hotmart, Kiwify, Monetizze, Stripe...) */
-  linkCheckout: 'https://exemplo-checkout.com/seu-produto',
 
   /* Meta Pixel: coloque o ID para ligar o rastreamento. Vazio = desligado. */
   pixelId: '1784809299606280',
@@ -779,12 +776,51 @@ function montarVideo() {
     slot.innerHTML = `<wistia-player media-id="${id}" aspect="0.5625"></wistia-player>`;
     return;
   }
+  /* Streamable entrega o MP4 por URL assinada, que expira em ~48 h.
+     Quem busca o endereço atual é o servidor, em /api/video — assim o
+     player continua sendo o nosso, com capítulos e som no toque, e o
+     vídeo não quebra sozinho daqui a dois dias. */
+  if (tipo === 'streamable' && id) {
+    slot.innerHTML = '<div class="video-slot--vazio"><p>Carregando o vídeo...</p></div>';
+    fetch(`/api/video?id=${encodeURIComponent(id)}`)
+      .then((r) => r.json())
+      .then((dados) => {
+        if (!dados.url) throw new Error(dados.message || 'sem endereço');
+        slot.classList.remove('video-slot--vazio');
+        montarPlayerProprio(slot, dados.url);
+      })
+      .catch((erro) => {
+        slot.innerHTML =
+          `<div class="video-slot--vazio"><strong>Vídeo indisponível</strong>` +
+          `<span>${erro.message}</span></div>`;
+        console.error('[vsl]', erro);
+      });
+    return;
+  }
+
   if (tipo === 'mp4' && id) {
+    montarPlayerProprio(slot, comVersao(id));
+    return;
+  }
+
+  // Nenhum vídeo configurado ainda: mostra o espaço reservado.
+  slot.classList.add('video-slot--vazio');
+  slot.innerHTML = `
+    <div class="play" aria-hidden="true">&#9654;</div>
+    <p><strong>Espaço do seu vídeo</strong></p>
+    <p>Abra <code>assets/app.js</code> e preencha<br><code>CONFIG.video = { tipo, id }</code></p>`;
+  $('#aviso-som').hidden = true;
+}
+
+/* O player da casa: som no toque, menu de capítulos e contagem do
+   tempo realmente assistido. Serve tanto para arquivo local quanto
+   para endereço externo. */
+function montarPlayerProprio(slot, endereco) {
     // Começa mudo porque navegador nenhum deixa tocar com som sem a pessoa
     // pedir. A camada por cima é esse pedido: um toque liga o som, e é
     // também o gesto que libera o menu de capítulos.
     slot.innerHTML = `
-      <video id="vsl" src="${comVersao(id)}" autoplay muted playsinline preload="metadata"></video>
+      <video id="vsl" src="${endereco}" autoplay muted playsinline preload="metadata"></video>
 
       <button class="toque-som" id="toque-som">
         <span class="toque-som__alto" aria-hidden="true">&#128266;</span>
@@ -806,17 +842,7 @@ function montarVideo() {
           .join('')}
       </div>`;
 
-    ligarVsl();
-    return;
-  }
-
-  // Nenhum vídeo configurado ainda: mostra o espaço reservado.
-  slot.classList.add('video-slot--vazio');
-  slot.innerHTML = `
-    <div class="play" aria-hidden="true">&#9654;</div>
-    <p><strong>Espaço do seu vídeo</strong></p>
-    <p>Abra <code>assets/app.js</code> e preencha<br><code>CONFIG.video = { tipo, id }</code></p>`;
-  $('#aviso-som').hidden = true;
+  ligarVsl();
 }
 
 function relogio(s) {

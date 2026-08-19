@@ -38,6 +38,7 @@ const ROTAS = {
   '/api/pix': require('./api/pix'),
   '/api/webhook': require('./api/webhook'),
   '/api/status': require('./api/status'),
+  '/api/video': require('./api/video'),
   '/api/admin/login': require('./api/admin/login'),
   '/api/admin/pedidos': require('./api/admin/pedidos'),
 };
