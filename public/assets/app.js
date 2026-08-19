@@ -11,7 +11,7 @@ const CONFIG = {
      ---------------------------------------------------------- */
   video: {
     tipo: 'mp4',
-    id: 'videos/vsl.mp4',   // youtube/vimeo/wistia: o id. mp4: o caminho do arquivo
+    id: 'videos/vsl-leve.mp4',   // youtube/vimeo/wistia: o id. mp4: o caminho do arquivo
   },
 
   /* Áudio da mensagem, no meio do quiz.
@@ -60,7 +60,7 @@ const CONFIG = {
      Trocar este número faz o navegador buscar o arquivo de novo em vez
      de reaproveitar o que ele guardou. Suba o número sempre que
      substituir um vídeo e o antigo insistir em aparecer. */
-  versaoMidia: 3,
+  versaoMidia: 4,
 
   /* De onde vêm vídeo e áudio.
      Vazio = da própria pasta do site, bom para desenvolvimento.
@@ -68,7 +68,7 @@ const CONFIG = {
      Bunny: 93 MB de vídeo saindo pela Vercel consomem a franquia
      inteira de banda em poucas centenas de visitas.
      Exemplo: 'https://SEU-PROJETO.supabase.co/storage/v1/object/public/midia' */
-  baseMidia: '',
+  baseMidia: 'https://updlhsjikispfrfqhukz.supabase.co/storage/v1/object/public/midia',
 };
 
 /* Junta o caminho com a versão, preservando o #t= do fim quando existir.
