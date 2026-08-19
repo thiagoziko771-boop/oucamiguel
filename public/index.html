@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Loja Miguel Arcanjo | Oração Consagrada</title>
+<meta name="description" content="Descubra em 1 minuto qual oração de proteção combina com o que você está vivendo agora." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+  Fonte não bloqueia a primeira pintura: media="print" faz o navegador baixar
+  sem travar a renderização, e o onload devolve para "all" quando chega.
+  Enquanto isso o texto aparece nas fontes de reserva declaradas no CSS.
+-->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<!--
+  O ?v= no fim serve para o navegador nao reaproveitar a versao antiga
+  guardada em cache. Ao alterar o CSS ou o JS, suba este numero.
+-->
+<link rel="stylesheet" href="assets/style.css?v=21">
+</head>
+<body>
+
+<!--
+  Tag de reserva do Meta Pixel, para quem abre a página com o
+  JavaScript desligado. O carregamento normal do pixel acontece em
+  assets/app.js, a partir de CONFIG.pixelId, junto com os eventos
+  do funil (Lead, ViewContent, AddToCart, InitiateCheckout).
+-->
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1784809299606280&ev=PageView&noscript=1"></noscript>
+
+<div id="app">
+
+  <!-- ============ TELA 0: HERO ============
+       Imagem sangrando na tela inteira, texto por cima na parte de baixo.
+       O degradê que apaga a base da foto está em .hero__veu, no CSS.
+  -->
+  <section class="tela tela--hero ativa" data-tela="hero">
+    <figure class="hero__arte">
+      <img src="images/arcanjo.webp" alt="São Miguel Arcanjo" width="900" height="1600" fetchpriority="high">
+      <span class="hero__veu" aria-hidden="true"></span>
+    </figure>
+
+    <div class="hero__conteudo">
+      <h1 class="hero__titulo">São Miguel tem um recado para o seu dia.</h1>
+      <p class="hero__sub">
+        Toque no botão e responda com o coração aberto.<br>
+        Leva menos de 2 minutos.
+      </p>
+      <button class="botao botao--ouro botao--largo botao--versal" data-acao="comecar">
+        Receber minha oração
+        <span class="botao__seta" aria-hidden="true">→</span>
+      </button>
+      <p class="hero__versiculo">
+        “Peçam, e será dado; busquem, e encontrarão.” <span>— Lucas 11:9</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TELA 1: QUIZ ============
+       A barra de progresso fica colada no topo da tela.
+       O conteúdo de cada etapa é desenhado por assets/app.js (array ETAPAS).
+  -->
+  <section class="tela tela--quiz" data-tela="quiz">
+    <div class="progresso-topo" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="progresso-topo__barra" id="barra"></span>
+    </div>
+
+    <div class="envelope envelope--estreito quiz__corpo">
+      <header class="quiz__topo">
+        <button class="quiz__link" data-acao="voltar">
+          <span aria-hidden="true">&#8249;</span> Voltar
+        </button>
+        <button class="quiz__link" data-acao="reiniciar">
+          <span aria-hidden="true">&#8635;</span> Reiniciar
+        </button>
+      </header>
+
+      <div id="palco-pergunta" aria-live="polite"></div>
+    </div>
+
+    <footer class="rodape-mini">
+      &copy; 2026 Loja Miguel Arcanjo | Todos os direitos reservados
+    </footer>
+  </section>
+
+  <!-- ============ TELA 2: ANÁLISE ============
+       Fundo estrelado, emblema com anéis girando e a lista marcando
+       um item por vez. O texto da fase é trocado por assets/app.js.
+  -->
+  <section class="tela tela--analise" data-tela="analise">
+    <span class="ceu" aria-hidden="true"></span>
+
+    <div class="envelope envelope--estreito centro analise__corpo">
+      <h2 class="analise__titulo">Preparando a sua oração</h2>
+      <p class="analise__sub">
+        A sua oração está sendo separada e preparada para a sua intenção.
+      </p>
+      <p class="analise__fase" id="fase-analise">Lendo o seu coração...</p>
+
+      <div class="emblema" aria-hidden="true">
+        <svg class="emblema__aneis" viewBox="0 0 220 220">
+          <!-- círculo tracejado parado -->
+          <circle class="anel-pontilhado" cx="110" cy="110" r="74"/>
+          <!-- dois arcos dourados girando em sentidos e velocidades diferentes -->
+          <circle class="anel-arco anel-arco--externo" cx="110" cy="110" r="96"/>
+          <circle class="anel-arco anel-arco--interno" cx="110" cy="110" r="87"/>
+        </svg>
+
+        <svg class="emblema__escudo" viewBox="0 0 48 56">
+          <path d="M24 3 L44 11 V29 C44 41 34 50 24 53 C14 50 4 41 4 29 V11 Z"
+                fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <ul class="lista-analise" id="lista-analise"></ul>
+    </div>
+  </section>
+
+  <!-- ============ TELA 3: RESULTADO + VÍDEO ============ -->
+  <section class="tela tela--video" data-tela="video">
+    <div class="envelope">
+      <p class="sobretitulo centro">Seu resultado está pronto</p>
+      <h2 class="titulo-display titulo-display--medio centro" id="titulo-resultado">
+        A sua oração é a <span class="dourado">Oração da Proteção</span>
+      </h2>
+      <p class="linha-fina centro" id="subtitulo-resultado">
+        Assista ao vídeo abaixo até o fim. É nele que está a forma correta de rezar.
+      </p>
+
+      <div class="moldura-video">
+        <div class="video-slot" id="video-slot">
+          <!-- O player entra aqui via assets/app.js (CONFIG.video) -->
+        </div>
+      </div>
+
+      <p class="aviso-som" id="aviso-som">🔊 Toque no vídeo para ativar o som</p>
+
+      <!-- Botão liberado depois de CONFIG.segundosParaLiberarOferta assistidos -->
+      <a class="botao botao--verde botao--largo" id="cta-verde" href="#" hidden>
+        <span>Sim, eu quero a oração completa e consagrada</span>
+        <span class="botao__bolha" aria-hidden="true">&#8250;</span>
+      </a>
+      <p class="aviso-verde" id="aviso-verde" hidden>
+        <span aria-hidden="true">&#10022;</span>
+        São Miguel chegou até você por um motivo. Não deixe para depois.
+      </p>
+
+      <!-- O checkout e depois o PIX são desenhados aqui mesmo, logo
+           abaixo do vídeo, por assets/app.js. Nada de trocar de tela. -->
+      <div id="palco-compra"></div>
+    </div>
+
+    <footer class="rodape" id="rodape-video">
+      <p>Loja Miguel Arcanjo · Conteúdo devocional de caráter religioso.</p>
+      <p class="rodape__aviso">
+        Este material não substitui acompanhamento médico, psicológico, jurídico ou financeiro.
+        Não prometemos resultado material de qualquer natureza.
+      </p>
+      <p><a href="#" data-acao="privacidade">Política de Privacidade</a> · <a href="#" data-acao="termos">Termos de Uso</a></p>
+    </footer>
+  </section>
+
+</div>
+
+<!-- Avisos flutuantes de quem acabou de comprar -->
+<div class="avisos" id="avisos" aria-live="polite"></div>
+
+<script src="assets/qr.js?v=1"></script>
+<script src="assets/app.js?v=21"></script>
+</body>
+</html>

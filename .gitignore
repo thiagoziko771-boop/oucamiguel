@@ -1,0 +1,16 @@
+# segredos: nunca vao para o GitHub
+credenciais.local.json
+.env
+.env.local
+
+# dados de cliente
+pedidos.local.json
+
+# midia pesada: 93 MB estouram a banda da Vercel.
+# suba estes arquivos para o Supabase Storage e aponte CONFIG.baseMidia.
+public/videos/
+public/audio/
+
+node_modules/
+.vercel
+.DS_Store

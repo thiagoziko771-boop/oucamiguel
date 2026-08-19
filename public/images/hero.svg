@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="Vitral com anjo, espada e chama">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#F5DFA0" stop-opacity=".55"/>
+      <stop offset="55%" stop-color="#E5C158" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#E5C158" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5DFA0"/>
+      <stop offset="55%" stop-color="#E5C158"/>
+      <stop offset="100%" stop-color="#B08D2E"/>
+    </linearGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2A3A"/>
+      <stop offset="100%" stop-color="#0F1620"/>
+    </linearGradient>
+    <linearGradient id="asa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5DFA0" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#B08D2E" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="260" cy="230" r="240" fill="url(#halo)"/>
+
+  <!-- arco do vitral -->
+  <path d="M150 470 V210 a110 110 0 0 1 220 0 V470 Z" fill="url(#vidro)" stroke="url(#ouro)" stroke-width="3"/>
+
+  <!-- nervuras -->
+  <g stroke="#B08D2E" stroke-opacity=".45" stroke-width="1.5" fill="none">
+    <path d="M150 300 H370 M150 380 H370 M260 100 V470"/>
+    <path d="M190 470 V214 a70 70 0 0 1 140 0 V470"/>
+  </g>
+
+  <!-- raios -->
+  <g stroke="url(#ouro)" stroke-opacity=".3" stroke-width="2">
+    <path d="M260 190 L200 120 M260 190 L320 120 M260 190 L260 108 M260 190 L160 165 M260 190 L360 165"/>
+  </g>
+
+  <!-- asas -->
+  <path d="M258 250 C 210 214 172 220 152 252 C 186 250 210 262 226 286 C 232 268 244 256 258 250 Z" fill="url(#asa)"/>
+  <path d="M262 250 C 310 214 348 220 368 252 C 334 250 310 262 294 286 C 288 268 276 256 262 250 Z" fill="url(#asa)"/>
+
+  <!-- figura -->
+  <circle cx="260" cy="212" r="26" fill="url(#ouro)"/>
+  <circle cx="260" cy="212" r="34" fill="none" stroke="url(#ouro)" stroke-width="2" stroke-opacity=".7"/>
+  <path d="M260 244 C 226 254 212 288 214 340 C 214 384 226 420 232 448 H288 C 294 420 306 384 306 340 C 308 288 294 254 260 244 Z" fill="url(#ouro)" fill-opacity=".85"/>
+
+  <!-- espada -->
+  <g stroke="url(#ouro)" stroke-width="5" stroke-linecap="round">
+    <path d="M330 196 V392"/>
+    <path d="M306 236 H354"/>
+  </g>
+  <path d="M330 176 L338 200 H322 Z" fill="url(#ouro)"/>
+
+  <!-- chama aos pes -->
+  <path d="M260 470 C 244 452 248 436 260 420 C 272 436 276 452 260 470 Z" fill="url(#ouro)" fill-opacity=".8"/>
+
+  <!-- estrelas -->
+  <g fill="#F5DFA0" fill-opacity=".85">
+    <circle cx="176" cy="146" r="2.5"/>
+    <circle cx="352" cy="132" r="2"/>
+    <circle cx="214" cy="98" r="1.8"/>
+    <circle cx="306" cy="104" r="2.2"/>
+  </g>
+</svg>
