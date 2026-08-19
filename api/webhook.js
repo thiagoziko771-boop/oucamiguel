@@ -5,7 +5,7 @@
    de bloqueio de IP. */
 const { assinaturaConfere } = require('../lib/gateway');
 const { atualizarPedido } = require('../lib/armazenamento');
-const { lerCorpoBruto, responder } = require('../lib/http');
+const { lerCorposPossiveis, responder } = require('../lib/http');
 
 /* Do vocabulário da gateway para o do painel. */
 const ESTADOS = {
@@ -21,15 +21,22 @@ const ESTADOS = {
 module.exports = async function (req, res) {
   if (req.method !== 'POST') return responder(res, 405, { message: 'use POST' });
 
-  const bruto = await lerCorpoBruto(req);
+  const corpos = await lerCorposPossiveis(req);
 
-  if (!assinaturaConfere(bruto, req.headers['x-signature'])) {
-    console.warn('webhook recusado: assinatura inválida');
+  if (!assinaturaConfere(corpos, req.headers['x-signature'])) {
+    /* Registra o suficiente para diagnosticar sem expor o segredo:
+       se a gateway assinar de um jeito que não prevemos, é neste log
+       que a causa aparece — e não nas vendas sumindo em silêncio. */
+    console.warn(
+      'webhook recusado: assinatura inválida.',
+      'assinatura recebida:', String(req.headers['x-signature'] || '(nenhuma)').slice(0, 16) + '...',
+      '| formas do corpo testadas:', corpos.length
+    );
     return responder(res, 403, { message: 'assinatura invalida' });
   }
 
   try {
-    const evento = JSON.parse(bruto);
+    const evento = JSON.parse(corpos[0]);
     await atualizarPedido(evento.id, {
       status: ESTADOS[evento.status] || 'pending',
       statusGateway: evento.status,
